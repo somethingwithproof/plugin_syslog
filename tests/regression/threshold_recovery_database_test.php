@@ -177,7 +177,7 @@ try {
 	foreach (['syslog_threshold_state', 'syslog_threshold_messages', 'syslog_alert_counts'] as $table) {
 		$pdo->exec("TRUNCATE TABLE `$table`");
 	}
-	$command = PHP_BINARY . ' ' . escapeshellarg(dirname(__DIR__) . '/Fixtures/threshold_command.php') . ' ' . escapeshellarg($command_log) . ' --fail-clear-once <HOSTNAME>';
+	$command = PHP_BINARY . ' ' . escapeshellarg(dirname(__DIR__) . '/fixtures/threshold_command.php') . ' ' . escapeshellarg($command_log) . ' --fail-clear-once <HOSTNAME>';
 	$pdo->prepare("UPDATE syslog_alert SET enabled = 'on', method = 1, date = 100, recovery_command = ?")->execute([$command]);
 	$pdo->prepare("UPDATE `$central_db`.syslog_alert SET recovery_command = ?")->execute([$command]);
 	$rule = ['id' => 1, 'name' => 'Device errors', 'method' => 1, 'level' => 1, 'num' => 2, 'date' => 100,
@@ -254,7 +254,7 @@ try {
 		$am_options = ['syslog_alarmmanager_enabled' => 'on', 'base_url' => 'https://fixture.invalid/'];
 		$am_status = 'accepted';
 		$am_events = [];
-		$command = PHP_BINARY . ' ' . escapeshellarg(dirname(__DIR__) . '/Fixtures/threshold_command.php') . ' ' . escapeshellarg($command_log) . ' <HOSTNAME>';
+		$command = PHP_BINARY . ' ' . escapeshellarg(dirname(__DIR__) . '/fixtures/threshold_command.php') . ' ' . escapeshellarg($command_log) . ' <HOSTNAME>';
 		$pdo->prepare("UPDATE syslog_alert SET enabled = 'on', method = 1, date = 100, recovery_command = ?")->execute([$command]);
 		$pdo->exec("UPDATE syslog_alert SET alarm_destination = 'alarmmanager'");
 		$rule['alarm_destination'] = 'alarmmanager';
