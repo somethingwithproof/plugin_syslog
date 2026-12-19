@@ -60,7 +60,7 @@ it('reads legacy report match types from the stored table', function (string $ty
 ]);
 
 it('processes Filter Builder reports with their bound values ahead of the time window', function () {
-	$GLOBALS['config']['base_path'] = dirname(__DIR__) . '/Fixtures/threshold_notifications';
+	$GLOBALS['config']['base_path'] = dirname(__DIR__) . '/fixtures/threshold_notifications';
 	$GLOBALS['forcer']              = true;
 
 	test_override('read_config_option', static fn () => '');
