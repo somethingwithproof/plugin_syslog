@@ -9,7 +9,7 @@ PW_PREFIX=(
   --ipc=host
   -e E2E_SCHEME=http
   -e E2E_HOST=cacti_web
-  -v "${ROOT_DIR}/tests/E2E/playwright:/work" \
+  -v "${ROOT_DIR}/tests/e2e/playwright:/work" \
   -w /work
 )
 
